@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Volkan Pekduru. Tüm hakları saklıdır (All Rights Reserved).
+ * Bu stil dosyalarının ve tasarım yapısının izinsiz kopyalanması veya kullanılması yasaktır.
+ */
 :root {
   --navy: #002654;
   --navy-dark: #001530;
@@ -1451,4 +1455,20 @@ footer strong {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.footer-cookie-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: #e2e8f0;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.footer-cookie-btn:hover {
+  color: #38bdf8;
+  text-decoration: underline;
 }

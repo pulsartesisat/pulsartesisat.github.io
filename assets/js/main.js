@@ -1,3 +1,7 @@
+/*!
+ * Copyright (c) 2026 Volkan Pekduru. Tüm hakları saklıdır (All Rights Reserved).
+ * Bu yazılım ve kaynak kodlarının izinsiz kopyalanması, değiştirilmesi veya dağıtılması yasaktır.
+ */
 document.addEventListener("DOMContentLoaded", () => {
   // 1. SSS Akordeon: Bir soru açıldığında diğerini otomatik kapatır
   const faqItems = document.querySelectorAll("details");
@@ -118,13 +122,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 8. KVKK Çerez Onay Kutusu ve Google Consent Mode Yönetimi
-  let savedConsent = null;
-  try {
-    savedConsent = localStorage.getItem("pulsar_cookie_consent");
-  } catch (e) {}
+  // 8. KVKK Çerez Onay Kutusu, Tercih Yönetimi ve İzin Geri Alma
+  const showCookieBanner = () => {
+    const existing = document.querySelector(".cookie-banner");
+    if (existing) existing.remove();
 
-  if (!savedConsent) {
     const banner = document.createElement("div");
     banner.className = "cookie-banner";
     banner.setAttribute("role", "region");
@@ -152,5 +154,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("cookieAccept").addEventListener("click", () => handleChoice("granted"));
     document.getElementById("cookieReject").addEventListener("click", () => handleChoice("denied"));
+  };
+
+  let savedConsent = null;
+  try {
+    savedConsent = localStorage.getItem("pulsar_cookie_consent");
+  } catch (e) {}
+
+  if (!savedConsent) {
+    showCookieBanner();
   }
+
+  document.querySelectorAll("[data-open-cookie-settings]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      showCookieBanner();
+    });
+  });
 });
