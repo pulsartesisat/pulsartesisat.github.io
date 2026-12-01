@@ -28,6 +28,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
   overscroll-behavior-y: none;
+  overflow-x: clip;
 }
 
 body {
@@ -37,6 +38,26 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overscroll-behavior-y: none;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Klavye Erişilebilirliği (Focus Stilleri) */
+:where(a, button, summary):focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.hero :where(a, button):focus-visible,
+footer :where(a, button):focus-visible,
+.cookie-banner :where(a, button):focus-visible {
+  outline-color: #7dd3fc;
 }
 
 /* Satır İçi SVG İkon Stilleri */
@@ -58,14 +79,10 @@ body {
 
 .icon-teal {
   color: #38bdf8;
-  width: 18px;
-  height: 18px;
 }
 
 .icon-pin {
   color: var(--teal);
-  width: 18px;
-  height: 18px;
   margin-top: 2px;
 }
 
@@ -77,7 +94,7 @@ header {
   box-shadow: 0 2px 18px rgba(0, 38, 84, 0.07);
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1000;
   border-bottom: 1px solid rgba(0, 38, 84, 0.07);
 }
 
@@ -95,6 +112,7 @@ header {
   display: flex;
   align-items: center;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .logo-box img {
@@ -106,7 +124,7 @@ header {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
 .nav-links a {
@@ -116,6 +134,7 @@ header {
   font-size: 0.94rem;
   position: relative;
   padding: 4px 0;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
@@ -155,6 +174,7 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
@@ -174,13 +194,19 @@ header {
   border-radius: 12px;
   box-shadow: var(--shadow-md);
   padding: 8px 0;
-  z-index: 200;
+  z-index: 1010;
 }
 
-.nav-dropdown:hover .dropdown-menu,
 .nav-dropdown.open .dropdown-menu {
   display: flex;
   flex-direction: column;
+}
+
+@media (hover: hover) and (min-width: 1081px) {
+  .nav-dropdown:hover .dropdown-menu {
+    display: flex;
+    flex-direction: column;
+  }
 }
 
 .dropdown-menu a {
@@ -188,6 +214,7 @@ header {
   font-size: 0.9rem;
   color: var(--navy);
   border-bottom: 1px solid var(--bg-light);
+  white-space: normal;
 }
 
 .dropdown-menu a:last-child {
@@ -207,6 +234,7 @@ header {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .header-wp {
@@ -221,6 +249,7 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 
@@ -242,6 +271,7 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
   box-shadow: 0 4px 12px rgba(0, 38, 84, 0.18);
   transition: all 0.2s ease;
 }
@@ -265,10 +295,14 @@ header {
   cursor: pointer;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
+
 /* Giriş (Hero) Alanı */
 .hero {
-  background: radial-gradient(circle at 85% 15%, rgba(0, 153, 168, 0.28) 0%, transparent 45%), radial-gradient(circle at top right, #00387a 0%, var(--navy) 50%, var(--navy-dark) 100%);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(0, 153, 168, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at top right, #00387a 0%, var(--navy) 50%, var(--navy-dark) 100%);
   color: var(--white);
   padding: 68px 20px 78px;
   position: relative;
@@ -294,6 +328,11 @@ header {
   align-items: center;
 }
 
+.hero-container > *,
+.hero-content {
+  min-width: 0;
+}
+
 .badge-247 {
   display: inline-flex;
   flex-wrap: wrap;
@@ -308,6 +347,7 @@ header {
   font-weight: 700;
   letter-spacing: 0.4px;
   margin-bottom: 18px;
+  max-width: 100%;
 }
 
 .badge-highlight {
@@ -316,8 +356,8 @@ header {
 }
 
 .hero h1 {
-  font-size: clamp(2rem, 3.6vw, 2.65rem);
-  line-height: 1.16;
+  font-size: clamp(1.65rem, 3.6vw, 2.65rem);
+  line-height: 1.18;
   margin-bottom: 18px;
   font-weight: 800;
   letter-spacing: -0.5px;
@@ -355,6 +395,7 @@ header {
   font-size: 1.05rem;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   box-shadow: 0 8px 22px rgba(255, 153, 0, 0.36);
   transition: all 0.2s ease;
@@ -375,6 +416,7 @@ header {
   font-size: 1.02rem;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 9px;
   box-shadow: 0 8px 22px rgba(21, 128, 61, 0.28);
   transition: all 0.2s ease;
@@ -428,6 +470,7 @@ header {
   border-radius: 50px;
   margin-bottom: 12px;
   border: 1px solid #a7f3d0;
+  max-width: 100%;
 }
 
 .pulse-dot {
@@ -435,6 +478,7 @@ header {
   height: 8px;
   background: #10b981;
   border-radius: 50%;
+  flex-shrink: 0;
   animation: pulse 1.8s infinite;
 }
 
@@ -471,14 +515,18 @@ header {
 }
 
 .check-list li {
-  padding: 9px 0;
+  position: relative;
+  display: block;
+  padding: 9px 0 9px 32px;
   border-bottom: 1px solid var(--border-subtle);
   font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 10px;
   color: var(--navy);
   font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.check-list li strong {
+  color: var(--navy-dark);
 }
 
 .check-list li:last-child {
@@ -487,6 +535,9 @@ header {
 
 .check-list li::before {
   content: "✓";
+  position: absolute;
+  left: 0;
+  top: 10px;
   background: var(--teal);
   color: var(--white);
   width: 22px;
@@ -497,7 +548,6 @@ header {
   justify-content: center;
   font-size: 0.76rem;
   font-weight: 800;
-  flex-shrink: 0;
 }
 
 .master-address {
@@ -562,7 +612,7 @@ header {
 
 .section-title h2 {
   color: var(--navy);
-  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
   font-weight: 800;
   margin-bottom: 10px;
 }
@@ -577,7 +627,7 @@ header {
 /* Görselli Kurumsal Hizmet Kartları */
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 24px;
 }
 
@@ -593,6 +643,7 @@ header {
     box-shadow 0.25s ease;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .service-card:hover {
@@ -611,6 +662,7 @@ header {
   top: 12px;
   left: 12px;
   z-index: 2;
+  max-width: calc(100% - 24px);
   background: rgba(0, 21, 48, 0.9);
   backdrop-filter: blur(4px);
   color: var(--white);
@@ -638,7 +690,6 @@ header {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
 }
 
 .service-body h3 {
@@ -655,7 +706,13 @@ header {
   margin-bottom: 16px;
 }
 
+.service-body .local-seo-note {
+  margin-bottom: 16px;
+}
+
 .service-link {
+  margin-top: auto;
+  align-self: flex-start;
   color: var(--teal-dark);
   font-weight: 700;
   font-size: 0.9rem;
@@ -671,9 +728,13 @@ header {
 }
 
 /* Detay Hizmet Kataloğu */
+.catalog-title {
+  margin-bottom: 28px;
+}
+
 .catalog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
   gap: 24px;
 }
 
@@ -682,6 +743,7 @@ header {
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 20px;
+  min-width: 0;
 }
 
 .catalog-group h3 {
@@ -723,7 +785,7 @@ header {
   border-radius: 18px;
   padding: 38px 32px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
   gap: 30px;
   box-shadow: var(--shadow-md);
 }
@@ -732,6 +794,7 @@ header {
   display: flex;
   gap: 16px;
   align-items: flex-start;
+  min-width: 0;
 }
 
 .step-num {
@@ -759,11 +822,16 @@ header {
   font-size: 0.92rem;
   color: #e2e8f0;
 }
+
 /* Mahalleler & SSS */
 .info-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 30px;
+}
+
+.info-grid > * {
+  min-width: 0;
 }
 
 .card-panel {
@@ -840,6 +908,11 @@ summary {
   align-items: center;
   gap: 12px;
   font-size: 0.98rem;
+  transition: color 0.2s ease;
+}
+
+summary:hover {
+  color: var(--teal-dark);
 }
 
 summary::-webkit-details-marker {
@@ -852,6 +925,7 @@ summary::after {
   font-size: 1.35rem;
   font-weight: 700;
   line-height: 1;
+  flex-shrink: 0;
 }
 
 details[open] summary::after {
@@ -872,6 +946,11 @@ details p {
   align-items: stretch;
 }
 
+.contact-grid > *,
+.contact-details {
+  min-width: 0;
+}
+
 .contact-list {
   list-style: none;
   display: flex;
@@ -882,7 +961,7 @@ details p {
 .contact-list li {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
   font-size: 0.98rem;
 }
@@ -895,6 +974,7 @@ details p {
 
 .phone-row {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
@@ -903,6 +983,7 @@ details p {
   color: var(--teal-dark);
   font-weight: 800;
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .phone-link:hover {
@@ -921,7 +1002,8 @@ details p {
   transition: all 0.2s ease;
 }
 
-.copy-btn:hover {
+.copy-btn:hover,
+.copy-btn.copied {
   background: var(--teal);
   color: var(--white);
 }
@@ -1035,7 +1117,7 @@ footer {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px 12px;
 }
 
 .footer-socials a {
@@ -1051,119 +1133,6 @@ footer {
 
 footer strong {
   color: var(--white);
-}
-
-/* Mobil Sabit Alt Bar */
-.mobile-sticky-bar {
-  display: none;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 -4px 18px rgba(0, 21, 48, 0.14);
-  z-index: 999;
-  padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
-  gap: 10px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.mobile-sticky-bar a {
-  flex: 1;
-  text-align: center;
-  padding: 13px 10px;
-  border-radius: 10px;
-  font-weight: 800;
-  text-decoration: none;
-  font-size: 0.95rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-}
-
-.sticky-call {
-  background: var(--orange);
-  color: var(--navy-dark);
-}
-
-.sticky-wp {
-  background: var(--whatsapp);
-  color: var(--white);
-}
-
-/* Mobil ve Tablet Uyumluluk */
-@media (max-width: 900px) {
-  body {
-    padding-bottom: 76px;
-  }
-  .mobile-menu-btn {
-    display: inline-flex;
-  }
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: var(--white);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 10px 20px 18px;
-    border-top: 1px solid var(--border-subtle);
-    border-bottom: 3px solid var(--teal);
-    box-shadow: var(--shadow-md);
-  }
-  .nav-links.active {
-    display: flex;
-  }
-  .nav-links > a,
-  .dropdown-toggle {
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border-subtle);
-    width: 100%;
-    text-align: left;
-    justify-content: space-between;
-  }
-  .dropdown-menu {
-    position: static;
-    box-shadow: none;
-    border: none;
-    border-left: 3px solid var(--teal);
-    border-radius: 0;
-    background: var(--bg-light);
-    padding: 4px 0 4px 12px;
-    margin-top: 4px;
-  }
-  .hero {
-    padding: 44px 18px 56px;
-  }
-  .hero-container,
-  .info-grid,
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-  .hero-buttons a {
-    width: 100%;
-    justify-content: center;
-  }
-  .mobile-sticky-bar {
-    display: flex;
-  }
-  .header-wp span,
-  .header-cta span {
-    display: none;
-  }
-  .header-wp,
-  .header-cta {
-    padding: 10px 12px;
-  }
-  .card-panel {
-    padding: 24px 20px;
-  }
 }
 
 .agency-signature {
@@ -1188,13 +1157,49 @@ footer strong {
   text-decoration: underline;
 }
 
-.catalog-title {
-  margin-bottom: 28px;
+/* Mobil Sabit Alt Bar */
+.mobile-sticky-bar {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 -4px 18px rgba(0, 21, 48, 0.14);
+  z-index: 900;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  gap: 10px;
+  border-top: 1px solid var(--border-subtle);
 }
 
-.service-body .local-seo-note {
-  margin-bottom: 16px;
+.mobile-sticky-bar a {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  padding: 13px 10px;
+  border-radius: 10px;
+  font-weight: 800;
+  text-decoration: none;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
 }
+
+.sticky-call {
+  background: var(--orange);
+  color: var(--navy-dark);
+}
+
+.sticky-wp {
+  background: var(--whatsapp);
+  color: var(--white);
+}
+
 /* KVKK Çerez Onay Kutusu */
 .cookie-banner {
   position: fixed;
@@ -1215,13 +1220,9 @@ footer strong {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  z-index: 998;
+  z-index: 950;
   font-size: 0.88rem;
   line-height: 1.45;
-}
-
-.cookie-banner[hidden] {
-  display: none;
 }
 
 .cookie-text strong {
@@ -1258,9 +1259,114 @@ footer strong {
   background: var(--teal-dark);
 }
 
+/* ============================================================
+   RESPONSIVE KIRILIMLAR (1080px → 900px → 600px)
+   ============================================================ */
+
+/* Küçük Masaüstü & Yatay Tablet: Header sıkışmasını önle */
+@media (max-width: 1080px) {
+  html {
+    scroll-padding-top: 76px;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 20px 18px;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 3px solid var(--teal);
+    box-shadow: var(--shadow-md);
+    max-height: calc(100dvh - 70px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .nav-links.active {
+    display: flex;
+  }
+  .nav-links a::after {
+    display: none;
+  }
+  .nav-links > a,
+  .dropdown-toggle {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    width: 100%;
+    text-align: left;
+    justify-content: space-between;
+  }
+  .dropdown-menu {
+    position: static;
+    min-width: 0;
+    width: 100%;
+    box-shadow: none;
+    border: none;
+    border-left: 3px solid var(--teal);
+    border-radius: 0;
+    background: var(--bg-light);
+    padding: 4px 0 4px 12px;
+    margin-top: 4px;
+  }
+  .hero-container {
+    gap: 32px;
+  }
+}
+
+/* Tablet & Mobil: Tek sütun düzen ve sabit alt bar */
 @media (max-width: 900px) {
+  body {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+  .hero {
+    padding: 44px 18px 56px;
+  }
+  .hero-container,
+  .info-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .hero-buttons a {
+    width: 100%;
+  }
+  .mobile-sticky-bar {
+    display: flex;
+  }
+  .header-wp span,
+  .header-cta span {
+    display: none;
+  }
+  .header-wp,
+  .header-cta {
+    padding: 10px 12px;
+  }
+  .section {
+    padding: 48px 18px;
+  }
+  .section-tight-top {
+    padding-top: 8px;
+  }
+  .section-title {
+    margin-bottom: 30px;
+  }
+  .card-panel,
+  .master-card {
+    padding: 24px 20px;
+  }
+  .steps-box {
+    padding: 28px 22px;
+    gap: 22px;
+  }
   .cookie-banner {
-    bottom: 84px; /* Mobil sabit arama barının tam üstünde durur */
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     left: 12px;
     right: 12px;
     flex-direction: column;
@@ -1270,5 +1376,79 @@ footer strong {
   .cookie-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Küçük Mobil Ekranlar (360px - 600px) */
+@media (max-width: 600px) {
+  .nav-container {
+    padding: 8px 14px;
+    gap: 10px;
+  }
+  .logo-box img {
+    height: 44px;
+  }
+  .header-actions {
+    gap: 8px;
+  }
+  .hero {
+    padding: 34px 14px 46px;
+  }
+  .hero p {
+    font-size: 0.98rem;
+  }
+  .btn-call,
+  .btn-wp {
+    padding: 13px 18px;
+    font-size: 0.96rem;
+  }
+  .section {
+    padding: 36px 14px;
+  }
+  .section-tight-top {
+    padding-top: 6px;
+  }
+  .section-title {
+    margin-bottom: 24px;
+  }
+  .card-panel,
+  .master-card {
+    padding: 20px 16px;
+  }
+  .steps-box {
+    padding: 24px 16px;
+  }
+  .catalog-group {
+    padding: 16px;
+  }
+  .contact-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+  .contact-label {
+    min-width: 0;
+    font-size: 0.88rem;
+  }
+  .map-container {
+    min-height: 260px;
+  }
+  .mobile-sticky-bar a {
+    font-size: 0.9rem;
+    padding: 12px 8px;
+  }
+}
+
+/* Hareket Azaltma Tercihi (Erişilebilirlik) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://pulsartesisat.com/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://pulsartesisat.com/su-kacagi-tespiti.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -39,7 +39,7 @@
   </url>
   <url>
     <loc>https://pulsartesisat.com/tikaniklik-acma.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -49,7 +49,7 @@
   </url>
   <url>
     <loc>https://pulsartesisat.com/petek-temizligi.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -59,12 +59,222 @@
   </url>
   <url>
     <loc>https://pulsartesisat.com/dogalgaz-kombi-servisi.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://pulsartesisat.com/assets/images/hizmet-dogalgaz.webp</image:loc>
       <image:title>Esenyurt Beylikdüzü Avcılar Doğalgaz Tesisatı ve Kombi Servisi</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/esenyurt-tesisatci.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-sihhi.webp</image:loc>
+      <image:title>Esenyurt Mehterçeşme ve Güzelyurt 7/24 acil sıhhi su tesisatı ve musluk tamiri</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/esenyurt-su-kacagi-tespiti.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-kacak.webp</image:loc>
+      <image:title>Esenyurt kırmadan cihazla, termal kamera ve akustik dinleme ile su kaçağı tespiti</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/esenyurt-tikaniklik-acma.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-sihhi.webp</image:loc>
+      <image:title>Esenyurt robotla kırmadan mutfak, lavabo ve klozet tıkanıklığı açma</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/esenyurt-dogalgaz-kombi-servisi.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-dogalgaz.webp</image:loc>
+      <image:title>Esenyurt doğalgaz tesisatı, ocak bağlantısı ve kombi bakım servisi</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/esenyurt-petek-temizligi.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-petek.webp</image:loc>
+      <image:title>Esenyurt makineli ve ilaçlı kombi petek temizliği hizmeti</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/beylikduzu-tesisatci.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-sihhi.webp</image:loc>
+      <image:title>Beylikdüzü Adnan Kahveci ve Kavaklı 7/24 acil sıhhi tesisatçı ve banyo montajı</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/beylikduzu-su-kacagi-tespiti.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-kacak.webp</image:loc>
+      <image:title>Beylikdüzü termal kamera ve akustik cihazla kırmadan su kaçağı tespiti</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/beylikduzu-tikaniklik-acma.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-sihhi.webp</image:loc>
+      <image:title>Beylikdüzü robotla kırmadan lavabo, mutfak, klozet ve teras tıkanıklığı açma</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/beylikduzu-dogalgaz-kombi-servisi.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-dogalgaz.webp</image:loc>
+      <image:title>Beylikdüzü doğalgaz tesisatı, ankastre ocak bağlantısı ve kombi bakımı</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/beylikduzu-petek-temizligi.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-petek.webp</image:loc>
+      <image:title>Beylikdüzü makineli kombi petek temizliği ve yerden ısıtma yıkama</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/avcilar-tesisatci.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-sihhi.webp</image:loc>
+      <image:title>Avcılar Gümüşpala, Cihangir ve Denizköşkler 7/24 acil sıhhi tesisatçı</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/avcilar-su-kacagi-tespiti.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-kacak.webp</image:loc>
+      <image:title>Avcılar Gümüşpala ve Ambarlı kırmadan cihazla su kaçağı tespiti</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/avcilar-tikaniklik-acma.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-sihhi.webp</image:loc>
+      <image:title>Avcılar robotla kırmadan lavabo, mutfak, klozet ve bina gideri tıkanıklığı açma</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/avcilar-dogalgaz-kombi-servisi.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-dogalgaz.webp</image:loc>
+      <image:title>Avcılar Gümüşpala ve Cihangir doğalgaz tesisatı, ocak bağlantısı ve kombi bakımı</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/avcilar-petek-temizligi.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-petek.webp</image:loc>
+      <image:title>Avcılar Gümüşpala ve Denizköşkler makineli kombi petek temizliği</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/rehber/kirmadan-su-kacagi-tespiti-nasil-yapilir.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-kacak.webp</image:loc>
+      <image:title>Akustik dinleme cihazı ve termal kamera ile kırmadan su kaçağı tespiti</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/rehber/gomme-rezervuar-su-kaciriyor-cozumu.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-sihhi.webp</image:loc>
+      <image:title>Gömme rezervuar iç takım, şamandıra ve boşaltma grubu tamiri</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/rehber/robotla-tikaniklik-acma-nasil-yapilir.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-sihhi.webp</image:loc>
+      <image:title>Robot makine ve endoskopik kamera ile kırmadan tıkanıklık açma işlemi</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/rehber/kombi-bari-neden-duser.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-dogalgaz.webp</image:loc>
+      <image:title>Kombi basınç göstergesi, genleşme tankı kontrolü ve kalorifer tesisatı</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/rehber/mutfak-gideri-neden-geri-teper.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-sihhi.webp</image:loc>
+      <image:title>Mutfak lavabosu gideri geri tepme arızası ve robotla kırmadan açma</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulsartesisat.com/rehber/petek-temizligi-ne-zaman-yapilmali.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pulsartesisat.com/assets/images/hizmet-petek.webp</image:loc>
+      <image:title>Makineli kombi petek temizliği ve radyatör ısı verimliliği kontrolü</image:title>
     </image:image>
   </url>
 </urlset>

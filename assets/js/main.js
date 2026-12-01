@@ -22,17 +22,16 @@ document.addEventListener("DOMContentLoaded", () => {
         navigator.clipboard.writeText(phoneNumber).then(() => {
           const originalText = copyBtn.textContent;
           copyBtn.textContent = "Kopyalandı ✓";
-          copyBtn.style.background = "#007a87";
-          copyBtn.style.color = "#ffffff";
+          copyBtn.classList.add("copied");
           setTimeout(() => {
             copyBtn.textContent = originalText;
-            copyBtn.style.background = "";
-            copyBtn.style.color = "";
+            copyBtn.classList.remove("copied");
           }, 2000);
-        });
+        }).catch(() => {});
       }
     });
   }
+
   // 3. Footer yıl bilgisini otomatik güncel tutma
   const yearSpan = document.getElementById("currentYear");
   if (yearSpan) {
@@ -45,11 +44,27 @@ document.addEventListener("DOMContentLoaded", () => {
   const dropdown = document.querySelector(".nav-dropdown");
   const dropdownBtn = document.querySelector(".dropdown-toggle");
 
+  const closeMenus = () => {
+    if (navLinks && navLinks.classList.contains("active")) {
+      navLinks.classList.remove("active");
+      if (mobileBtn) {
+        mobileBtn.setAttribute("aria-expanded", "false");
+        mobileBtn.textContent = "☰";
+      }
+    }
+    if (dropdown && dropdown.classList.contains("open")) {
+      dropdown.classList.remove("open");
+      if (dropdownBtn) {
+        dropdownBtn.setAttribute("aria-expanded", "false");
+      }
+    }
+  };
+
   if (mobileBtn && navLinks) {
     mobileBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       const isOpen = navLinks.classList.toggle("active");
-      mobileBtn.setAttribute("aria-expanded", isOpen);
+      mobileBtn.setAttribute("aria-expanded", String(isOpen));
       mobileBtn.textContent = isOpen ? "✕" : "☰";
     });
   }
@@ -58,25 +73,14 @@ document.addEventListener("DOMContentLoaded", () => {
     dropdownBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       const isOpen = dropdown.classList.toggle("open");
-      dropdownBtn.setAttribute("aria-expanded", isOpen);
+      dropdownBtn.setAttribute("aria-expanded", String(isOpen));
     });
   }
+
   // 5. Menü içindeki bir linke tıklanınca mobil menüyü otomatik kapat
   if (navLinks) {
     navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-        if (mobileBtn) {
-          mobileBtn.setAttribute("aria-expanded", "false");
-          mobileBtn.textContent = "☰";
-        }
-        if (dropdown) {
-          dropdown.classList.remove("open");
-        }
-        if (dropdownBtn) {
-          dropdownBtn.setAttribute("aria-expanded", "false");
-        }
-      });
+      link.addEventListener("click", closeMenus);
     });
   }
 
@@ -101,8 +105,26 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 7. KVKK Çerez Onay Kutusu ve Google Consent Mode Yönetimi
-  if (!localStorage.getItem("pulsar_cookie_consent")) {
+  // 7. Escape tuşu ve masaüstü genişliğine geçişte açık menüleri temizle
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeMenus();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 1080) {
+      closeMenus();
+    }
+  });
+
+  // 8. KVKK Çerez Onay Kutusu ve Google Consent Mode Yönetimi
+  let savedConsent = null;
+  try {
+    savedConsent = localStorage.getItem("pulsar_cookie_consent");
+  } catch (e) {}
+
+  if (!savedConsent) {
     const banner = document.createElement("div");
     banner.className = "cookie-banner";
     banner.setAttribute("role", "region");
@@ -119,7 +141,9 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.appendChild(banner);
 
     const handleChoice = (status) => {
-      localStorage.setItem("pulsar_cookie_consent", status);
+      try {
+        localStorage.setItem("pulsar_cookie_consent", status);
+      } catch (e) {}
       if (typeof gtag === "function") {
         gtag("consent", "update", { analytics_storage: status });
       }
