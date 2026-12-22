@@ -1472,3 +1472,112 @@ footer strong {
   color: #38bdf8;
   text-decoration: underline;
 }
+
+/* Müşteri Yorumları (Google 5,0 Sosyal Kanıt) */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 22px;
+}
+
+.review-card {
+  background: var(--white);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--orange);
+  border-radius: 16px;
+  padding: 24px 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review-stars {
+  color: var(--orange);
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.review-text {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  line-height: 1.58;
+  flex: 1;
+}
+
+.review-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.review-meta strong {
+  color: var(--navy);
+  font-size: 0.95rem;
+}
+
+.review-meta span {
+  color: var(--teal-dark);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.reviews-cta-wrap {
+  text-align: center;
+  margin-top: 26px;
+}
+
+.reviews-google-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--navy);
+  color: var(--white);
+  padding: 12px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.reviews-google-btn:hover {
+  background: var(--teal);
+  transform: translateY(-2px);
+}
+
+/* 404 Hata Sayfası */
+.notfound-card {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.notfound-code {
+  font-size: clamp(3.2rem, 8vw, 5rem);
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0 28px;
+}
+
+.notfound-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+}
